@@ -1,0 +1,41 @@
+﻿@page
+@model Tarea1.Pages.IMCModel
+@{
+    ViewData["Title"] = "Calculadora IMC";
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="text-center mb-4">Calculadora de Índice de Masa Corporal (IMC)</h2>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Peso (kg)</label>
+                    <input type="number" step="0.01" class="form-control" asp-for="Peso" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Altura (metros)</label>
+                    <input type="number" step="0.01" class="form-control" asp-for="Altura" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Calcular IMC</button>
+            </form>
+
+            @if (Model.Resultado != null)
+            {
+                <div class="mt-5 alert alert-info">
+                    <h3 class="text-center">Tu IMC: <strong>@Model.Resultado.Imc</strong></h3>
+                    <h4 class="text-center">@Model.Resultado.Clasificacion</h4>
+
+                    <div class="text-center my-4">
+                        <img src="@Model.Resultado.ImagenUrl"
+                             alt="@Model.Resultado.Clasificacion"
+                             class="img-fluid rounded shadow"
+                             style="max-height: 350px;" />
+                    </div>
+
+                    <p class="lead text-center">@Model.Resultado.Recomendacion</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

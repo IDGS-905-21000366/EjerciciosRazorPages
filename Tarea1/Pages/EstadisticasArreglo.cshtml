@@ -1,0 +1,70 @@
+﻿@page
+@model Tarea1.Pages.EstadisticasArregloModel
+@{
+    ViewData["Title"] = "Estadísticas de Arreglo";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11">
+            <h2 class="text-center mb-4">Programa 4 - Estadísticas de Arreglo Aleatorio</h2>
+
+            <form method="post">
+                <button type="submit" class="btn btn-primary btn-lg w-100 mb-4">
+                    Generar Nuevo Arreglo
+                </button>
+            </form>
+
+            @if (Model.MostrarResultados)
+            {
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <h5>Arreglo Aleatorio (20 números)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var num in Model.Arreglo)
+                            {
+                                <span class="badge bg-primary fs-5 px-3 py-2">@num</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header bg-success text-white">
+                                <h5>Arreglo Ordenado</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var num in Model.ArregloOrdenado)
+                                    {
+                                        <span class="badge bg-secondary fs-5 px-3 py-2">@num</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header bg-info text-white">
+                                <h5>Resultados Estadísticos</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group">
+                                    <li class="list-group-item"><strong>Suma:</strong> @Model.Suma</li>
+                                    <li class="list-group-item"><strong>Promedio:</strong> @Model.Promedio</li>
+                                    <li class="list-group-item"><strong>Mediana:</strong> @Model.Mediana</li>
+                                    <li class="list-group-item"><strong>Moda:</strong> @Model.Modas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

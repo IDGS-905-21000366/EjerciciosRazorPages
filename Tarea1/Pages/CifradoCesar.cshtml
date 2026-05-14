@@ -1,0 +1,64 @@
+﻿@page
+@model Tarea1.Pages.CifradoCesarModel
+@{
+    ViewData["Title"] = "Cifrado César";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h2 class="text-center mb-4">Cifrado César (Julio César)</h2>
+            
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Mensaje</label>
+                    <textarea class="form-control" asp-for="Mensaje" rows="4"
+                              placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Desplazamiento (n)</label>
+                    <input type="number" class="form-control" asp-for="Desplazamiento" min="1" max="25" />
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <button type="submit" asp-page-handler="Cifrar" class="btn btn-success btn-lg px-5">
+                        Cifrar Mensaje →
+                    </button>
+                    <button type="submit" asp-page-handler="Descifrar" class="btn btn-primary btn-lg px-5">
+                        ← Descifrar Mensaje
+                    </button>
+                </div>
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.Error))
+            {
+                <div class="alert alert-danger mt-4">@Model.Error</div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.MensajeCifrado))
+            {
+                <div class="mt-5">
+                    <h4>Mensaje Cifrado:</h4>
+                    <div class="alert alert-success">
+                        <strong>@Model.MensajeCifrado</strong>
+                    </div>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model.MensajeDescifrado))
+            {
+                <div class="mt-4">
+                    <h4>Mensaje Descifrado:</h4>
+                    <div class="alert alert-info">
+                        <strong>@Model.MensajeDescifrado</strong>
+                    </div>
+                </div>
+            }
+
+            <div class="mt-4 text-muted small">
+                <p><strong>Nota:</strong> El cifrado se realiza con el alfabeto de 26 letras (A-Z). Los espacios y signos se mantienen igual.</p>
+                <p>Ejemplo: ALEA IACTA EST con n=3 → DOHD LDFBD HAB</p>
+            </div>
+        </div>
+    </div>
+</div>
